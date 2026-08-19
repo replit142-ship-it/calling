@@ -1,0 +1,213 @@
+Construiește o platformă SaaS internațională modernă numită [NUME], bazată pe conceptul „AI Receptionist / AI Phone Agent”.
+
+Ideea produsului:
+Utilizatorii își pot crea în câteva minute propriul agent AI care răspunde automat la apeluri telefonice în locul lor sau ca backup atunci când nu pot răspunde. Agentul poate conversa natural cu apelantul, răspunde la întrebări, colecta informații, programa întâlniri și executa acțiuni configurate de utilizator.
+
+Vreau ca produsul să fie gândit ca o platformă internațională, nu doar pentru România. Interfața trebuie să fie în limba engleză implicit, dar arhitectura trebuie să permită adăugarea ulterioară a altor limbi.
+
+Modelul de business:
+- utilizatorul își creează cont;
+- cumpără credits/minute înainte de utilizare;
+- fiecare apel consumă credits în funcție de durata și serviciile folosite;
+- utilizatorul nu trebuie să poată consuma servicii API dacă nu are suficiente credits;
+- platforma trebuie să urmărească exact consumul;
+- administratorul trebuie să poată configura prețurile și marja;
+- integrarea cu procesarea plăților trebuie să permită plăți internaționale și cumpărare de credits;
+- sistemul trebuie proiectat astfel încât costurile API să fie proporționale cu utilizarea și să nu existe consum neplătit.
+
+IMPORTANT:
+Nu vreau să construiești tu un motor AI/voice propriu. Folosește API-uri externe specializate pentru telefonie, speech-to-text, text-to-speech și AI. Arhitectura trebuie să permită schimbarea furnizorului API fără reconstruirea întregii platforme.
+
+Funcționalități principale:
+
+1. Landing page premium și modern
+- headline clar: „Never miss a customer call again.”
+- explicație simplă a produsului;
+- demonstrație vizuală a modului în care funcționează;
+- pricing;
+- FAQ;
+- login/register;
+- call to action pentru crearea unui agent.
+
+2. Conturi utilizatori
+- register/login/logout;
+- email verification;
+- reset password;
+- profil;
+- securitate bună;
+- dashboard individual pentru fiecare utilizator.
+
+3. AI Agent Builder
+Utilizatorul trebuie să poată crea un agent fără cunoștințe tehnice.
+
+Exemplu de configurare:
+- Agent name;
+- business name;
+- business description;
+- agent purpose;
+- tone/personality;
+- language;
+- voice;
+- working hours;
+- fallback behavior;
+- instructions;
+- frequently asked questions;
+- services;
+- pricing;
+- contact information.
+
+Utilizatorul trebuie să poată scrie pur și simplu:
+„Ești recepționistul salonului meu. Răspunde clienților, spune-le prețurile, verifică disponibilitatea și programează-i.”
+
+Platforma trebuie să transforme această configurație într-un agent funcțional prin API.
+
+4. Phone number / calling
+- utilizatorul poate obține sau conecta un număr de telefon;
+- agentul poate primi apeluri;
+- agentul răspunde automat;
+- conversația trebuie să fie naturală;
+- trebuie să poată colecta informații;
+- trebuie să poată executa acțiuni;
+- trebuie să existe fallback când agentul nu poate rezolva problema.
+
+5. Integrări
+Arhitectura trebuie să permită integrarea ulterioară cu:
+- Google Calendar;
+- Outlook Calendar;
+- CRM;
+- email;
+- SMS;
+- webhooks;
+- booking systems;
+- alte API-uri externe.
+
+6. Dashboard
+Afișează:
+- credits disponibile;
+- minute disponibile;
+- total apeluri;
+- minute utilizate;
+- cost estimat;
+- apeluri recente;
+- agenți activi;
+- numere de telefon;
+- statistici;
+- consum API.
+
+7. Call history
+Pentru fiecare apel:
+- data;
+- durata;
+- agentul;
+- status;
+- transcript, dacă furnizorul permite;
+- summary;
+- acțiuni realizate;
+- cost;
+- credits consumate.
+
+8. Credits și billing
+Construiește un sistem robust de credits:
+- cumpărare credits;
+- sold;
+- istoric tranzacții;
+- consum automat;
+- prevenirea consumului dacă soldul este insuficient;
+- low-credit warning;
+- configurare pachete de credits;
+- posibilitate de abonamente în viitor.
+
+Administratorul trebuie să poată configura:
+- prețul pachetelor;
+- costul în credits/minut;
+- markup;
+- limite;
+- servicii disponibile.
+
+9. Admin dashboard
+Administratorul trebuie să poată vedea:
+- utilizatori;
+- agenți;
+- apeluri;
+- credits cumpărate;
+- credits consumate;
+- revenue;
+- costuri API;
+- estimare profit/marjă;
+- erori API;
+- usage;
+- configurațiile furnizorilor.
+
+10. Design
+Vreau un design foarte modern, premium și profesional, comparabil cu produsele SaaS internaționale moderne.
+
+Nu vreau aspect de template generic.
+
+Trebuie să fie:
+- responsive;
+- mobile-first;
+- rapid;
+- accesibil;
+- intuitiv;
+- clean;
+- premium;
+- potrivit pentru desktop, tabletă și telefon.
+
+Folosește orice limbaj, framework, database și arhitectură consideri potrivite, atât timp cât aplicația este production-ready, securizată și poate fi deployată pe un web host/server normal.
+
+Nu îți impun structura proiectului sau numele fișierelor. Alege tu arhitectura tehnică potrivită.
+
+11. Production readiness
+Aplicația trebuie proiectată pentru:
+- autentificare sigură;
+- protejarea API keys;
+- validarea inputurilor;
+- rate limiting;
+- logging;
+- error handling;
+- webhook verification;
+- prevenirea fraudelor;
+- prevenirea consumului API fără credits;
+- database backups;
+- environment variables;
+- separarea clară între development și production.
+
+NU pune API keys în frontend și NU expune credentialele furnizorilor către utilizatori.
+
+12. API architecture
+Construiește o abstracție între platformă și furnizorii externi.
+
+Nu vreau ca întregul proiect să depindă rigid de un singur provider.
+
+Trebuie să pot schimba ulterior:
+- voice provider;
+- telephony provider;
+- speech-to-text provider;
+- LLM provider;
+- text-to-speech provider;
+
+fără să rescriu aplicația.
+
+13. Monetizare
+Construiește produsul astfel încât să poată funcționa pe model:
+Free trial → Credits → Paid usage → eventual abonamente.
+
+Nu presupune că API providerul va încasa direct banii utilizatorilor. Plata utilizatorului trebuie gestionată prin platformă, iar sistemul trebuie să țină separat evidența revenue-ului și a costurilor API.
+
+14. Legal / trust
+Include:
+- Terms of Service;
+- Privacy Policy;
+- Cookie Policy;
+- consent/disclosure pentru înregistrarea apelurilor unde este necesar;
+- posibilitatea de a dezactiva recording;
+- mecanisme pentru conformitate cu regulile aplicabile privind apelurile și protecția datelor.
+
+Nu prezenta produsul ca fiind „100% autonom” sau garantat să înlocuiască oamenii. Poziționează-l ca AI receptionist/assistant și backup pentru apeluri.
+
+Obiectivul final:
+Vreau un MVP complet funcțional, nu doar un mockup. Un utilizator nou trebuie să poată intra pe site, să își creeze cont, să cumpere credits, să creeze un AI receptionist, să configureze agentul, să primească/conecteze un număr și să poată efectua/primi un apel real prin infrastructura API configurată.
+
+Alege singur tehnologiile și serviciile externe cele mai potrivite și documentează în aplicație ce credentials/API keys trebuie configurate pentru deployment.
+
+Construiește produsul astfel încât să poată fi extins ulterior într-o platformă internațională mare.
